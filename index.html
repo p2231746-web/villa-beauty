@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Вилла Бьюти — Салон красоты в Новогорске</title>
+  <meta name="description" content="Салон красоты Вилла Бьюти в Новогорске (КП Новогорск Клаб, с2). Стрижки, окрашивание, барбер, маникюр, педикюр, косметология Lycon. Ежедневно 10:00–21:00." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EDE3;
+      --olive: #4A553B;
+      --olive-dark: #37402B;
+      --olive-soft: rgba(74, 85, 59, 0.09);
+      --sand: #C5B296;
+      --sand-light: #E6DCCD;
+      --text: #2B2E26;
+      --muted: #6E6A60;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 8px 30px rgba(43, 46, 38, 0.06);
+      --shadow-hover: 0 14px 36px rgba(43, 46, 38, 0.11);
+      --max-w: 1160px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 74px;
+    }
+    @media (min-width: 768px) { body { padding-bottom: 0; } }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--olive-dark);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--sand-light);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--sand-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .brand-mark img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.06em;
+      color: var(--olive);
+    }
+    .brand-sub {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .nav {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+    @media (min-width: 860px) { .nav { display: flex; } }
+    .nav-link {
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      transition: all 0.2s ease;
+    }
+    .nav-link:hover { background: var(--surface-soft); color: var(--olive); }
+    .nav-link.active {
+      background: var(--olive);
+      color: #fff;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .header-phone {
+      display: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--olive-dark);
+      white-space: nowrap;
+    }
+    @media (min-width: 1040px) { .header-phone { display: inline-block; } }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--olive);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(74, 85, 59, 0.22);
+    }
+    .btn-primary:hover {
+      background: var(--olive-dark);
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--olive);
+      border: 1.5px solid var(--sand);
+    }
+    .btn-outline:hover {
+      background: var(--surface-soft);
+      border-color: var(--olive);
+    }
+    .btn-sm { padding: 8px 16px; font-size: 13px; }
+
+    .burger {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      color: var(--olive-dark);
+    }
+    @media (min-width: 860px) { .burger { display: none; } }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 20px 20px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--sand-light);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu .nav-link {
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 15px;
+    }
+
+    /* Sections */
+    .section { padding: 48px 0; }
+    .section-tight { padding: 28px 0; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sand);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .section-title {
+      font-size: clamp(30px, 4vw, 42px);
+      line-height: 1.1;
+    }
+    .section-desc {
+      color: var(--muted);
+      max-width: 600px;
+      margin-top: 8px;
+      font-size: 15px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 28px 0 40px;
+    }
+    .hero-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--sand-light);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(197, 178, 150, 0.35);
+      border-radius: 16px;
+      pointer-events: none;
+    }
+    @media (min-width: 860px) {
+      .hero-card {
+        grid-template-columns: 1.15fr 0.85fr;
+        padding: 46px;
+        gap: 40px;
+      }
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-soft);
+      color: var(--olive);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 56px);
+      line-height: 1.04;
+      margin-bottom: 14px;
+    }
+    .hero-lead {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 24px;
+      max-width: 520px;
+    }
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--sand-light);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .hero-meta strong { color: var(--text); font-weight: 600; }
+
+    /* Media / Placeholder Frame */
+    .photo-box {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #EFE8DC 0%, #E2D6C3 100%);
+      border: 1px solid var(--sand-light);
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .photo-box.portrait { aspect-ratio: 4 / 5; }
+    .photo-box.square { aspect-ratio: 1 / 1; }
+    .photo-box img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+    }
+    .photo-fallback {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 20px;
+      color: var(--olive);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .photo-fallback-monogram {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 1.5px solid var(--sand);
+      background: rgba(255, 255, 255, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--olive);
+    }
+    .photo-fallback-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .photo-fallback-path {
+      font-size: 11px;
+      color: rgba(110, 106, 96, 0.7);
+      font-family: monospace;
+    }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 960px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--sand-light);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--sand);
+    }
+
+    /* Direction Tiles */
+    .dir-tile {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .dir-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      color: var(--olive);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .dir-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--olive-dark);
+      line-height: 1.15;
+    }
+    .dir-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .dir-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--olive);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Chips & Filters */
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .tabs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-pill {
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--sand-light);
+      color: var(--text);
+      transition: all 0.18s ease;
+    }
+    .tab-pill:hover { border-color: var(--sand); background: var(--surface-soft); }
+    .tab-pill.active {
+      background: var(--olive);
+      border-color: var(--olive);
+      color: #fff;
+    }
+    .cat-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      background: var(--surface-soft);
+      color: var(--olive-dark);
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+    .cat-pill:hover { border-color: var(--sand); }
+    .cat-pill.active {
+      background: var(--olive-dark);
+      color: #fff;
+    }
+
+    .search-wrap {
+      position: relative;
+      max-width: 440px;
+      width: 100%;
+    }
+    .search-input {
+      width: 100%;
+      padding: 12px 16px 12px 42px;
+      border-radius: 999px;
+      border: 1px solid var(--sand-light);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-input:focus { border-color: var(--olive); }
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    /* Service Cards (Плашечки) */
+    .cat-group-title {
+      font-size: 26px;
+      margin: 28px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--sand-light);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .cat-group-count {
+      font-family: 'Manrope', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--sand-light);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .service-card:hover {
+      border-color: var(--sand);
+      box-shadow: var(--shadow);
+    }
+    .service-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .service-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .service-price-box {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .service-price {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--olive);
+      white-space: nowrap;
+    }
+    .service-dur {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+    .service-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+    .service-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--sand-light);
+    }
+    .master-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .master-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--olive-dark);
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.18s;
+    }
+    .master-chip:hover {
+      background: var(--olive);
+      color: #fff;
+    }
+
+    /* Master Card */
+    .master-card {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .master-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .master-name {
+      font-size: 26px;
+      line-height: 1.1;
+    }
+    .master-role {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--olive);
+      margin-top: 2px;
+    }
+    .exp-badge {
+      background: var(--surface-soft);
+      color: var(--olive-dark);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      font-size: 11.5px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--sand-light);
+      color: var(--muted);
+    }
+
+    /* Master Detail */
+    .master-hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (min-width: 820px) {
+      .master-hero { grid-template-columns: 340px 1fr; }
+    }
+    .bio-text p {
+      margin-bottom: 10px;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    /* Reviews */
+    .review-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .stars { color: #D4A13E; font-size: 15px; letter-spacing: 2px; }
+    .review-text { font-size: 14px; color: var(--text); }
+    .review-author {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--olive-dark);
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+    }
+    .review-author strong { color: var(--text); }
+
+    /* Contacts */
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .contact-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sand);
+    }
+    .contact-val {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .parking-box {
+      background: var(--olive-soft);
+      border: 1px solid rgba(74, 85, 59, 0.2);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-top: 8px;
+    }
+    .parking-box strong { color: var(--olive-dark); display: block; margin-bottom: 4px; }
+    .parking-box p { font-size: 14px; color: var(--text); }
+
+    .map-frame {
+      width: 100%;
+      height: 420px;
+      border-radius: 18px;
+      border: 1px solid var(--sand-light);
+      overflow: hidden;
+      background: var(--surface-soft);
+    }
+    .map-frame iframe { width: 100%; height: 100%; border: 0; }
+
+    /* Footer */
+    .footer {
+      margin-top: 56px;
+      border-top: 1px solid var(--sand-light);
+      background: var(--surface);
+      padding: 36px 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+    }
+
+    /* Mobile Sticky CTA */
+    .mobile-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--sand-light);
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 10px;
+    }
+    @media (min-width: 768px) { .mobile-bar { display: none; } }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--olive);
+      margin-bottom: 18px;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px dashed var(--sand);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#/" class="brand">
+        <div class="brand-mark">
+          <img src="img/logo.png" alt="Вилла Бьюти" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <svg style="display:none; width:28px; height:28px;" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 52V28C22 18 30 12 38 12C46 12 52 18 52 28V52" stroke="#C5B296" stroke-width="4" stroke-linecap="round"/>
+            <path d="M14 48C14 34 22 22 36 16" stroke="#4A553B" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="22" cy="24" rx="4" ry="2.2" transform="rotate(-35 22 24)" fill="#4A553B"/>
+            <ellipse cx="17" cy="34" rx="4" ry="2.2" transform="rotate(-25 17 34)" fill="#4A553B"/>
+            <ellipse cx="29" cy="28" rx="4" ry="2.2" transform="rotate(20 29 28)" fill="#4A553B"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">ВИЛЛА БЬЮТИ</div>
+          <div class="brand-sub">Новогорск</div>
+        </div>
+      </a>
+
+      <nav class="nav" id="desktopNav">
+        <a href="#/" class="nav-link" data-route="/">О салоне</a>
+        <a href="#/services" class="nav-link" data-route="/services">Услуги</a>
+        <a href="#/masters" class="nav-link" data-route="/masters">Мастера</a>
+        <a href="#/contacts" class="nav-link" data-route="/contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+79261171047" class="header-phone">8 926 117-10-47</a>
+        <a href="https://n2801020.yclients.ru" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Записаться</a>
+        <button class="burger" id="burgerBtn" aria-label="Меню">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#/" class="nav-link" data-route="/">О салоне</a>
+      <a href="#/services" class="nav-link" data-route="/services">Услуги и цены</a>
+      <a href="#/masters" class="nav-link" data-route="/masters">Мастера</a>
+      <a href="#/contacts" class="nav-link" data-route="/contacts">Контакты и парковка</a>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: var(--olive-dark); font-family: 'Cormorant Garamond', serif; font-size: 20px;">ВИЛЛА БЬЮТИ • Новогорск</strong>
+        <div style="margin-top: 4px;">КП «Новогорск Клаб», с2 · Ежедневно 10:00–21:00</div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
+        <a href="tel:+79261171047" style="font-weight:600; color:var(--text);">8 926 117-10-47</a>
+        <a href="https://n2801020.yclients.ru" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Онлайн-запись YCLIENTS</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a href="tel:+79261171047" class="btn btn-outline btn-sm">Позвонить</a>
+    <a href="https://n2801020.yclients.ru" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Онлайн-запись</a>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. НАСТРОЙКИ САЛОНА (здесь легко поменять ссылки на мессенджеры и карты)
+    // =========================================================================
+    const CONFIG = {
+      name: "Вилла Бьюти",
+      city: "Новогорск",
+      address: "КП «Новогорск Клаб», с2",
+      hours: "Ежедневно с 10:00 до 21:00",
+      phoneDisplay: "8 926 117-10-47",
+      phoneHref: "tel:+79261171047",
+      yclientsUrl: "https://n2801020.yclients.ru",
+      whatsappUrl: "https://wa.me/79261171047",
+      // Подставьте ваши точные ссылки на Telegram, MAX и карточку в Яндекс Картах:
+      telegramUrl: "https://t.me/+79261171047",
+      maxUrl: "https://max.ru",
+      yandexMapsUrl: "https://yandex.ru/maps/?text=%D0%9A%D0%9F%20%D0%9D%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D1%80%D1%81%D0%BA%20%D0%9A%D0%BB%D0%B0%D0%B1%20%D1%812",
+      yandexMapsEmbed: "https://yandex.ru/map-widget/v1/?text=%D0%9A%D0%9F%20%D0%9D%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D1%80%D1%81%D0%BA%20%D0%9A%D0%BB%D0%B0%D0%B1%20%D1%812&z=15",
+      parkingNote: "Свободный въезд на территорию без пропусков и шлагбаумов. Перед салоном — большая свободная бесплатная парковка, места есть всегда."
+    };
+
+    // =========================================================================
+    // 2. ОТЗЫВЫ (вставьте сюда тексты с Яндекс Карт, когда будете готовы)
+    // =========================================================================
+    const REVIEWS = [
+      {
+        author: "Александр",
+        source: "Яндекс Карты",
+        master: "Джоха",
+        text: "Отличный барбер Джоха — аккуратная стрижка, чёткая форма, ничего лишнего. Приятная спокойная атмосфера и удобная парковка прямо у входа."
+      },
+      {
+        author: "Марина",
+        source: "Яндекс Карты",
+        master: "Елена",
+        text: "Делала стрижку и уход у Елены — волосы после процедуры живые и отлично держат форму без сложной укладки. Чувствуется огромный опыт мастера."
+      },
+      {
+        author: "Ольга",
+        source: "Яндекс Карты",
+        master: "Анна",
+        text: "Очень деликатный педикюр и аккуратный маникюр у Анны. Всё стерильно, спокойно и без спешки. Теперь хожу только сюда."
+      },
+      {
+        author: "Екатерина",
+        source: "Яндекс Карты",
+        master: "Надежда",
+        text: "Попробовала депиляцию на воске Lycon у Надежды — небо и земля по сравнению с обычным воском, максимально комфортно и без раздражения."
+      }
+    ];
+
+    // =========================================================================
+    // 3. МАСТЕРА (из sotrudniki_opisanie.csv)
+    // =========================================================================
+    const MASTERS = [{"slug": "elena", "name": "Елена", "role": "Топ-стилист", "exp": "Стаж 20+ лет", "short": "Сложные техники окрашивания, точные стрижки, восстановление волос. Выпускница Vidal Sassoon, Toni&Guy и Aldo Coppola.", "tags": ["Стрижки", "Окрашивание", "Укладки", "Уход"], "photo": "img/elena.jpg", "works": ["img/works/elena-1.jpg", "img/works/elena-2.jpg", "img/works/elena-3.jpg"], "bio": "Топ-стилист с опытом более 20 лет в премиум-сегменте.\nСпециализируется на сложных техниках окрашивания, точных стрижках и восстановлении качества волос.\nОбразование и квалификация:\n• Международные школы: Vidal Sassoon и Toni&Guy (Лондон), Academy Aldo Coppola (Италия), Академия «Долорес» (Москва).\n• Базовое образование: Центр парикмахерского искусства (Алматы).\n• Повышение квалификации у ведущих российских экспертов (Дмитрий Винокуров, Павел Охапкин, Алексей Осипчук, Игорь Хонин, Александр Тодчук и др.).\nНаграды:\n• Золотой призёр премии «Академия стиля» в номинации «Мастер года» (2017).\n• Серебряный призёр чемпионата «Евразия».\nРаботает с бережным отношением к структуре волос, подбирая форму и цвет с учётом индивидуальных особенностей и образа жизни клиента."}, {"slug": "maksim", "name": "Максим", "role": "Стилист-колорист", "exp": "Стаж 10+ лет", "short": "Эксперт по блонду и сложной колористике (Airtouch, Шатуш, Балаяж), стильные женские и мужские стрижки.", "tags": ["Блонд", "Airtouch / Балаяж", "Стрижки"], "photo": "img/maksim.jpg", "works": ["img/works/maksim-1.jpg", "img/works/maksim-2.jpg", "img/works/maksim-3.jpg"], "bio": "Опыт работы более 10 лет. Мои главные специализации — колористика, работа с блондом и создание стильных, современных образов.\nМои сильные стороны в работе:\nЭксперт по блонду: создаю чистые, дорогие и «живые» оттенки блонда с плавными переходами и бережным сохранением качества волос.\nСложная колористика: владею техниками Airtouch, Шатуш, Балаяж и мелирование.\nЧувство стиля и формы: подбираю стрижку и оттенок так, чтобы они подчеркивали вашу индивидуальность, выглядели дорого и легко укладывались в жизни."}, {"slug": "irina", "name": "Ирина", "role": "Стилист-парикмахер", "exp": "Стаж 14 лет", "short": "Актуальные стрижки, уходовые спа-процедуры и стойкие укладки на брашинг или стайлер.", "tags": ["Стрижки", "Укладки", "Спа-уход"], "photo": "img/irina.jpg", "works": ["img/works/irina-1.jpg", "img/works/irina-2.jpg", "img/works/irina-3.jpg"], "bio": "Влюблена в свою профессию и постоянно слежу за трендами. Делаю актуальные стрижки, уходовые спа-процедуры и стойкие укладки на брашинг или стайлер.\nНа моем кресле можно расслабиться, выпить вкусный кофе и уйти с прической, которая соберет десятки комплиментов.\nСтаж 14 лет."}, {"slug": "dzoha", "name": "Джоха", "role": "Барбер", "exp": "Стаж 5 лет", "short": "Мужские и детские стрижки, оформление и коррекция бороды, камуфляж седины, воск.", "tags": ["Барбер", "Борода", "Тонирование"], "photo": "img/dzoha.jpg", "works": ["img/works/dzoha-1.jpg", "img/works/dzoha-2.jpg", "img/works/dzoha-3.jpg"], "bio": "Барбер со стажем 5 лет. Искренне люблю свою профессию, постоянно совершенствую технику и слежу за актуальными трендами. Помогу подобрать форму стрижки и бороды с учётом ваших особенностей, чтобы образ выглядел безупречно и легко укладывался дома."}, {"slug": "anna", "name": "Анна", "role": "Мастер ногтевого сервиса и подологии", "exp": "Стаж 5 лет", "short": "Классический и аппаратный маникюр, наращивание, сложный педикюр со знанием параподологии.", "tags": ["Маникюр", "Педикюр", "Параподология"], "photo": "img/anna.jpg", "works": ["img/works/anna-1.jpg", "img/works/anna-2.jpg", "img/works/anna-3.jpg"], "bio": "Анна — специалист, который искренне влюблен в свое дело. Она с одинаковым вниманием выполняет как безупречную классику и наращивание, так и сложный педикюр, требующий деликатного подхода и знаний параподологии. Для Анны нет трудных случаев: она поможет вернуть комфорт и эстетичный вид даже самым сложным стопам, а ваши ногти сделает аккуратными и прочными. Опыт работы 5 лет."}, {"slug": "nadezhda", "name": "Надежда", "role": "Косметолог-эстетист", "exp": "Стаж 20+ лет", "short": "Деликатная спа-депиляция на премиальном австралийском воске Lycon и оформление взгляда.", "tags": ["Воск Lycon", "Косметология", "Брови и ресницы"], "photo": "img/nadezhda.jpg", "works": ["img/works/nadezhda-1.jpg", "img/works/nadezhda-2.jpg", "img/works/nadezhda-3.jpg"], "bio": "Эксперт бьюти-индустрии со стажем более 20 лет (в косметологии — 3 года). Специализируюсь на деликатной восковой депиляции и спа-ритуалах премиального австралийского бренда Lycon, а также оформлении взгляда. Безупречная техника, комфорт и бережное отношение к коже.\n«Мы работаем на австралийском воске Lycon — это спа-депиляция премиум-класса. Процедура проводится по защитному маслу: воск захватывает только волоски от 1 мм, не прилипая к коже. Это в разы комфортнее обычной депиляции, не вызывает раздражения и ожогов, а кожа остаётся гладкой до 4 недель»."}];
+
+    // =========================================================================
+    // 4. УСЛУГИ (все 93 позиции из services.xlsx)
+    // =========================================================================
+    const SERVICES = [{"id": "34498970", "group": "Мужской зал", "category": "Барбер", "name": "Барбер: Мужская стрижка", "price": 2600, "desc": "Консультация, мытьё головы, стрижка любой сложности (машинка + ножницы), повторное мытьё и укладка стайлингом.", "masters": ["dzoha"], "durationMin": 60}, {"id": "34498995", "group": "Мужской зал", "category": "Барбер", "name": "Барбер: Оформление бороды и усов", "price": 2000, "desc": "Придание чёткой формы, работа шейвером/опасной бритвой, финальный уход маслом или бальзамом.", "masters": ["dzoha"], "durationMin": 45}, {"id": "34499010", "group": "Мужской зал", "category": "Барбер", "name": "Барбер: Тонирование головы", "price": 2000, "desc": "Естественный камуфляж седины (голова или борода) без эффекта отросших корней. Стойкий результат за 10–15 минут.", "masters": ["dzoha"], "durationMin": 45}, {"id": "34609685", "group": "Мужской зал", "category": "Барбер", "name": "Воск / две зоны", "price": 900, "desc": "", "masters": ["dzoha"], "durationMin": 15}, {"id": "34609450", "group": "Мужской зал", "category": "Барбер", "name": "Детская стрижка до 10 лет", "price": 2000, "desc": "", "masters": ["dzoha"], "durationMin": 45}, {"id": "34610075", "group": "Мужской зал", "category": "Барбер", "name": "Коррекция бороды", "price": 1400, "desc": "", "masters": ["dzoha"], "durationMin": 30}, {"id": "34610545", "group": "Мужской зал", "category": "Барбер", "name": "Мужская стрижка+коррекция бороды+воск", "price": 4500, "desc": "", "masters": ["dzoha"], "durationMin": 90}, {"id": "34610010", "group": "Мужской зал", "category": "Барбер", "name": "Мужская стрижка+оформление бороды+воск", "price": 5000, "desc": "", "masters": ["dzoha"], "durationMin": 60}, {"id": "34609635", "group": "Мужской зал", "category": "Барбер", "name": "Стрижка машинкой (1-2насадки)", "price": 1500, "desc": "", "masters": ["dzoha"], "durationMin": 45}, {"id": "34609760", "group": "Мужской зал", "category": "Барбер", "name": "Тонирование бороды", "price": 1600, "desc": "", "masters": ["dzoha"], "durationMin": 30}, {"id": "34502565", "group": "Мужской зал", "category": "Депиляция", "name": "Голень (мужская депиляция, воск Lycon)", "price": 5000, "desc": "Профессиональная восковая депиляция голеней для мужчин на эластичном воске Lycon с минимальным дискомфортом.", "masters": ["nadezhda"], "durationMin": 45}, {"id": "34502550", "group": "Мужской зал", "category": "Депиляция", "name": "Грудь (мужская депиляция, воск Lycon)", "price": 5000, "desc": "Деликатная мужская депиляция зоны груди по защитному маслу на воске Lycon для длительного результата.", "masters": ["nadezhda"], "durationMin": 45}, {"id": "34502540", "group": "Мужской зал", "category": "Депиляция", "name": "Спина (мужская депиляция, воск Lycon)", "price": 5000, "desc": "Эффективное и комфортное удаление волос в зоне спины на премиальном австралийском воске Lycon с успокаивающим пост-уходом.", "masters": ["nadezhda"], "durationMin": 45}, {"id": "34703710", "group": "Детский зал", "category": "Детские стрижки", "name": "Стрижка челки", "price": 1000, "desc": "", "masters": ["irina", "maksim", "elena"], "durationMin": 60}, {"id": "34703625", "group": "Детский зал", "category": "Детские стрижки", "name": "Стрижка", "price": 2000, "desc": "", "masters": ["irina", "maksim", "elena", "dzoha"], "durationMin": 60}, {"id": "34703675", "group": "Детский зал", "category": "Детские стрижки", "name": "Прямой срез машинкой", "price": 1500, "desc": "Без мытья головы.", "masters": ["maksim", "elena", "irina"], "durationMin": 60}, {"id": "34493110", "group": "Мужской зал", "category": "Дополнительные услуги", "name": "Массаж головы", "price": 1050, "desc": "", "masters": ["irina", "dzoha"], "durationMin": 10}, {"id": "34493425", "group": "Женский зал", "category": "Женские стрижки", "name": "Топ-стилист: Горячая стрижка", "price": 6000, "desc": "Лечебно-восстанавливающая стрижка горячими ножницами: запаивает срез каждого волоса, удерживая влагу и предотвращая сечение. Включает диагностику, мытье с уходом и укладку по форме.", "masters": ["elena"], "durationMin": 90}, {"id": "33317355", "group": "Женский зал", "category": "Женские стрижки", "name": "Уходовая горячая стрижка по британской технологии", "price": 6000, "desc": "Уходовая горячая стрижка по британской технологии Vidal Sassoon, с применением турмалинового утюжка (nano digital ion+ technology - 5D терапия). После неё волосы ложатся идеально без особых усилий в укладке, благодаря точечному срезу (point cut), пойнтингу, слайсингу и системе disconnected connections — когда каждая волосинка прорабатывается отдельно, с учётом геометрического построения формы головы и индивидуальных особенностей клиента. Это «высшая математика» в стрижках", "masters": ["elena"], "durationMin": 60}, {"id": "33317355", "group": "Женский зал", "category": "Женские стрижки", "name": "Уходовая горячая стрижка по британской технологии", "price": 6000, "desc": "Уходовая горячая стрижка по британской технологии Vidal Sassoon, с применением турмалинового утюжка (nano digital ion+ technology - 5D терапия). После неё волосы ложатся идеально без особых усилий в укладке, благодаря точечному срезу (point cut), пойнтингу, слайсингу и системе disconnected connections — когда каждая волосинка прорабатывается отдельно, с учётом геометрического построения формы головы и индивидуальных особенностей клиента. Это «высшая математика» в стрижках", "masters": ["elena"], "durationMin": 150}, {"id": "34492760", "group": "Женский зал", "category": "Женские стрижки", "name": "Стилист-парикмахер: Женская стрижка + укладка", "price": 4600, "desc": "Комплексный визит: диагностика, мытье головы с уходом, построение формы стрижки и полноценная укладка на брашинг или стайлер со стайлингом.", "masters": ["irina"], "durationMin": 90}, {"id": "34492740", "group": "Женский зал", "category": "Женские стрижки", "name": "Стилист-парикмахер: Женская стрижка с приданием формы", "price": 4100, "desc": "Индивидуальный подбор формы, мытье головы с профессиональным уходом и сушка по форме. Если нужна укладка на брашинг или стайлер, выберите услугу", "masters": ["irina"], "durationMin": 60}, {"id": "34492765", "group": "Женский зал", "category": "Женские стрижки", "name": "Стилист-парикмахер: Стрижка боб-каре", "price": 5000, "desc": "Точная геометрическая стрижка с выстраиванием идеального силуэта и объема на затылке (классический, удлиненный или градуированный боб). В стоимость входит диагностика, мытье головы с подбором ухода и сушка по форме с проработкой линий.", "masters": ["irina"], "durationMin": 90}, {"id": "34493905", "group": "Женский зал", "category": "Женские стрижки", "name": "Топ-стилист: Женская стрижка + укладка", "price": 6000, "desc": "Комплексный визит: диагностика, мытье головы с уходом, построение формы стрижки и полноценная укладка на брашинг или стайлер со стайлингом.", "masters": ["maksim"], "durationMin": 105}, {"id": "34847160", "group": "Женский зал", "category": "Женские стрижки", "name": "Бесплатная экспресс-консультация", "price": 0, "desc": "Проведем диагностику состояния волос и кожи головы, подберем идеальную форму стрижки или технику окрашивания под ваш запрос и рассчитаем точную стоимость будущего преображения.", "masters": ["maksim", "elena"], "durationMin": 15}, {"id": "34493415", "group": "Женский зал", "category": "Женские стрижки", "name": "Топ-стилист: Женская стрижка", "price": 5000, "desc": "Персональный подбор формы с учетом структуры и направления роста волос (включая работу с вьющимися и плотными азиатскими волосами). В стоимость входит диагностика, мытье головы с уходом и сушка по форме.", "masters": ["maksim", "elena"], "durationMin": 75}, {"id": "34493935", "group": "Женский зал", "category": "Женские стрижки", "name": "Прямой срез (без мытья)", "price": 1700, "desc": "Экспресс-услуга по освежению кончиков идеальным прямым срезом. Важно: выполняется на сухие чистые волосы (без мытья головы).", "masters": ["maksim", "irina"], "durationMin": 30}, {"id": "34493920", "group": "Женский зал", "category": "Женские стрижки", "name": "Стрижка челки", "price": 1500, "desc": "Коррекция формы и длины челки с учетом овала лица и общего силуэта стрижки.", "masters": ["maksim", "irina"], "durationMin": 30}, {"id": "34502150", "group": "Женский зал", "category": "Косметология", "name": "Депиляция: Бедро (воск Lycon)", "price": 2800, "desc": "Мягкое удаление волос в зоне бёдер на австралийском воске Lycon с успокаивающим уходом.", "masters": ["nadezhda"], "durationMin": 30}, {"id": "34502085", "group": "Женский зал", "category": "Косметология", "name": "Депиляция: Бикини глубокое (воск Lycon)", "price": 5500, "desc": "Деликатная спа-депиляция зоны глубокого бикини по специальному маслу на премиальном воске Lycon без раздражения и врастания.", "masters": ["nadezhda"], "durationMin": 45}, {"id": "34502135", "group": "Женский зал", "category": "Косметология", "name": "Депиляция: Бикини классика (воск Lycon)", "price": 3500, "desc": "Комфортная депиляция зоны бикини по линии белья на низкотемпературном воске Lycon.", "masters": ["nadezhda"], "durationMin": 30}, {"id": "34502320", "group": "Женский зал", "category": "Косметология", "name": "Депиляция: Голень (воск Lycon)", "price": 2700, "desc": "Деликатная депиляция голеней (включая колени и пальчики) на премиальном воске Lycon.", "masters": ["nadezhda"], "durationMin": 30}, {"id": "34502360", "group": "Женский зал", "category": "Косметология", "name": "Депиляция: Лицо — одна зона (воск Lycon)", "price": 1050, "desc": "Деликатное удаление пушковых и жёстких волос на одной зоне лица (верхняя губа, подбородок или бакенбарды) специальным воском Lycon для чувствительной кожи.", "masters": ["nadezhda"], "durationMin": 15}, {"id": "34502115", "group": "Женский зал", "category": "Косметология", "name": "Депиляция: Ноги полностью (воск Lycon)", "price": 5000, "desc": "Бережное удаление волос по всей длине ног (голень + бедро) с финишным увлажняющим уходом Lycon.", "masters": ["nadezhda"], "durationMin": 45}, {"id": "34502075", "group": "Женский зал", "category": "Косметология", "name": "Депиляция: Ноги полностью + глубокое бикини + подмышки (воск Lycon)", "price": 10500, "desc": "Комплексная спа-депиляция трёх основных зон на лучшем в мире австралийском воске Lycon. Максимальная гладкость и комфорт.", "masters": ["nadezhda"], "durationMin": 120}, {"id": "34502345", "group": "Женский зал", "category": "Косметология", "name": "Депиляция: Подмышки (воск Lycon)", "price": 1700, "desc": "Быстрая и практически безболезненная депиляция подмышечных впадин по защитному маслу Lycon.", "masters": ["nadezhda"], "durationMin": 20}, {"id": "34502330", "group": "Женский зал", "category": "Косметология", "name": "Депиляция: Руки полностью (воск Lycon)", "price": 2000, "desc": "Бережное удаление волос по всей длине рук на мягком воске Lycon для идеальной гладкости кожи.", "masters": ["nadezhda"], "durationMin": 30}, {"id": "34502050", "group": "Женский зал", "category": "Косметология", "name": "Коррекция бровей", "price": 1500, "desc": "Архитектура и придание идеальной формы бровям с учётом черт лица (пинцет / деликатный воск).", "masters": ["nadezhda"], "durationMin": 30}, {"id": "34501820", "group": "Женский зал", "category": "Косметология", "name": "Окрашивание бровей (краска Lycon)", "price": 1700, "desc": "Стойкое окрашивание бровей премиальной австралийской краской Lycon с подбором идеального оттенка под ваш цветотип.", "masters": ["nadezhda"], "durationMin": 30}, {"id": "34502040", "group": "Женский зал", "category": "Косметология", "name": "Окрашивание ресниц (краска Lycon)", "price": 1700, "desc": "Глубокое и бережное окрашивание ресниц стойким пигментом Lycon для выразительного взгляда без макияжа.", "masters": ["nadezhda"], "durationMin": 30}, {"id": "34501795", "group": "Женский зал", "category": "Косметология", "name": "Пилинг тела Lycon", "price": 5000, "desc": "Бережное отшелушивание и обновление кожи на основе натуральных скрабов Lycon без жирной плёнки. Делает кожу бархатистой, упругой и сияющей.", "masters": ["nadezhda"], "durationMin": 25}, {"id": "34501780", "group": "Женский зал", "category": "Косметология", "name": "Релакс-массаж тела", "price": 8000, "desc": "Мягкий расслабляющий массаж всего тела на питательных арома-маслах и лосьонах Lycon для снятия мышечного напряжения, стресса и глубокого увлажнения кожи.", "masters": ["nadezhda"], "durationMin": 60}, {"id": "34501715", "group": "Женский зал", "category": "Косметология", "name": "Шёлковая церемония от Lycon (пилинг + массаж)", "price": 12500, "desc": "Роскошный комплексный спа-ритуал на австралийской косметике Lycon: деликатное обновление кожи сахарным пилингом и глубокий расслабляющий массаж всего тела для абсолютной гладкости и восстановления.", "masters": ["nadezhda"], "durationMin": 90}, {"id": "34499780", "group": "Женский зал", "category": "Маникюр", "name": "Втирка", "price": 500, "desc": "Зеркальный, жемчужный или голографический пигмент для создания эффектного сияния.", "masters": ["anna"], "durationMin": 15}, {"id": "34499495", "group": "Женский зал", "category": "Маникюр", "name": "Лечебное покрытие", "price": 600, "desc": "Укрепляющее и восстанавливающее покрытие для защиты ослабленной ногтевой пластины.", "masters": ["anna"], "durationMin": 15}, {"id": "34499420", "group": "Женский зал", "category": "Маникюр", "name": "Маникюр классический / аппаратный", "price": 2600, "desc": "Комбинированная, классическая или аппаратная обработка кутикулы, придание формы и увлажнение. Без покрытия.", "masters": ["anna"], "durationMin": 60}, {"id": "34499370", "group": "Женский зал", "category": "Маникюр", "name": "Маникюр комплекс (снятие + маникюр + гель-лак)", "price": 4100, "desc": "Бережное снятие старого покрытия, обработка кутикулы, придание формы и выравнивание/покрытие гель-лаком.", "masters": ["anna"], "durationMin": 120}, {"id": "34499430", "group": "Женский зал", "category": "Маникюр", "name": "Маникюр пилочный", "price": 2850, "desc": "Бережная атравматичная техника обработки кутикулы и боковых валиков одноразовыми пилками. Без покрытия.", "masters": ["anna"], "durationMin": 60}, {"id": "34499390", "group": "Женский зал", "category": "Маникюр", "name": "Маникюр с покрытием обычным лаком", "price": 3200, "desc": "Обработка кутикулы и ногтевой пластины, придание формы и стойкое покрытие классическим лаком.", "masters": ["anna"], "durationMin": 75}, {"id": "34840650", "group": "Женский зал", "category": "Маникюр", "name": "Наращивание ногтей на формы «под ключ» (длина до «2»)", "price": 6000, "desc": "Полный комплекс: маникюр, моделирование на формы до деления «2» (короткая длина), выравнивание архитектуры и однотонное покрытие гель-лаком.", "masters": ["anna"], "durationMin": 180}, {"id": "34842180", "group": "Женский зал", "category": "Маникюр", "name": "Наращивание ногтей на формы «под ключ» (длина свыше «2»)", "price": 8000, "desc": "Полный комплекс: маникюр, моделирование на формы свыше деления «2» (средняя и длинная форма), выравнивание архитектуры и однотонное покрытие гель-лаком.", "masters": ["anna"], "durationMin": 180}, {"id": "34499480", "group": "Женский зал", "category": "Маникюр", "name": "Покрытие гель-лаком", "price": 1700, "desc": "Подготовка ногтевой пластины, выравнивание базой и покрытие цветным гель-лаком.", "masters": ["anna"], "durationMin": 45}, {"id": "34499485", "group": "Женский зал", "category": "Маникюр", "name": "Покрытие обычным лаком", "price": 1050, "desc": "Нанесение базового, цветного и защитного топового покрытия классическим лаком.", "masters": ["anna"], "durationMin": 30}, {"id": "34499795", "group": "Женский зал", "category": "Маникюр", "name": "Полировка ногтевой пластины", "price": 500, "desc": "Мягкое выравнивание поверхности ногтя до естественного здорового блеска.", "masters": ["anna"], "durationMin": 15}, {"id": "34499505", "group": "Женский зал", "category": "Маникюр", "name": "Снятие гель-лака", "price": 800, "desc": "Деликатное снятие покрытия фрезой или размачиванием без повреждения натурального ногтя.", "masters": ["anna"], "durationMin": 20}, {"id": "34499525", "group": "Женский зал", "category": "Маникюр", "name": "Снятие обычного лака", "price": 350, "desc": "Бережное удаление лакового покрытия мягким безацетоновым средством.", "masters": ["anna"], "durationMin": 10}, {"id": "34499720", "group": "Женский зал", "category": "Маникюр", "name": "Спа-уход для рук от Bandi", "price": 1500, "desc": "Глубокое увлажнение, питание и восстановление кожи рук на премиальной профессиональной косметике Bandi.", "masters": ["anna"], "durationMin": 30}, {"id": "34499760", "group": "Женский зал", "category": "Маникюр", "name": "Френч (к покрытию)", "price": 1050, "desc": "Классический или цветной французский дизайн на все ногти (добавляется к основному покрытию).", "masters": ["anna"], "durationMin": 20}, {"id": "34499445", "group": "Женский зал", "category": "Маникюр", "name": "Экспресс-маникюр (форма и шлифовка валиков)", "price": 1700, "desc": "Быстрое придание формы ногтям и бережная шлифовка боковых валиков для ухоженного вида. Без покрытия.", "masters": ["anna"], "durationMin": 30}, {"id": "34499735", "group": "Женский зал", "category": "Маникюр", "name": "Японская эко-втирка (японский маникюр/глянцевание)", "price": 1400, "desc": "Глубокое питание и запечатывание ногтевой пластины натуральными пастами и пудрами для здорового жемчужного блеска.", "masters": ["anna"], "durationMin": 30}, {"id": "34499990", "group": "Мужской зал", "category": "Маникюр, педикюр", "name": "Педикюр мужской", "price": 4500, "desc": "Полная гигиеническая и эстетическая обработка мужских стоп и ногтей с учётом плотности кожи и ногтевой пластины, финальный увлажняющий уход.", "masters": ["anna"], "durationMin": 90}, {"id": "34499470", "group": "Мужской зал", "category": "Маникюр, педикюр", "name": "Маникюр мужской", "price": 3200, "desc": "Деликатная обработка кутикулы и ногтей с учётом особенностей мужской кожи и ногтевой пластины. Без покрытия.", "masters": ["anna", "nadezhda"], "durationMin": 60}, {"id": "34492805", "group": "Мужской зал", "category": "Мужские стрижки", "name": "Мужская стрижка", "price": 3000, "desc": "Персональный подбор формы, стрижка, мытье головы до и после, укладка с профессиональным стайлингом.", "masters": ["irina"], "durationMin": 60}, {"id": "34493175", "group": "Мужской зал", "category": "Мужские стрижки", "name": "Мужское тонирование волос (камуфляж седины)", "price": 4500, "desc": "Деликатное тонирование седины без эффекта окрашенных волос и четкой границы отрастания. Выполняется в мойке, результат держится до 3–4 недель.", "masters": ["irina"], "durationMin": 45}, {"id": "34513910", "group": "Мужской зал", "category": "Мужские стрижки", "name": "Стрижка мужская (длинные волосы)", "price": 3500, "desc": "Персональный подбор формы, стрижка, мытье головы до и после, укладка с профессиональным стайлингом.", "masters": ["irina"], "durationMin": 60}, {"id": "34930510", "group": "Женский зал", "category": "Окрашивание (Periche Professional, Испания)", "name": "Выход из чёрного (более 3 тонов)", "price": 30000, "desc": "Сложная смывка тёмного пигмента с поэтапным осветлением, выравнивание полотна, тонирование и интенсивная реконструкция волос. Точная стоимость определяется после диагностики и зависит от густоты и истории окрашиваний.", "masters": ["maksim", "elena"], "durationMin": 240}, {"id": "34930490", "group": "Женский зал", "category": "Окрашивание (Periche Professional, Испания)", "name": "Коррекция тотал блонд (длинные волосы)", "price": 19500, "desc": "Осветление отросших корней на длинных волосах, выравнивание оттенка и тонирование по всему полотну, защитный уход. При высокой густоте волос возможна доплата за дополнительный расход красителя.", "masters": ["maksim", "elena"], "durationMin": 240}, {"id": "34930470", "group": "Женский зал", "category": "Окрашивание (Periche Professional, Испания)", "name": "Коррекция тотал блонд (средняя длина)", "price": 15000, "desc": "Осветление отросших корней с плавным переходом, обновление цвета и блеска по всей длине, защитный уход. При высокой густоте волос возможна доплата за дополнительный расход красителя.", "masters": ["maksim", "elena"], "durationMin": 240}, {"id": "34904735", "group": "Женский зал", "category": "Окрашивание (Periche Professional, Испания)", "name": "Окрашивание / тонирование (очень длинные и густые волосы)", "price": 15000, "desc": "Комплексное однотонное окрашивание или тонирование от топ-стилиста для волос длиной ниже лопаток и высокой густоты. В стоимость включены: индивидуальный подбор оттенка, краситель, работа мастера с увеличенным расходом материалов, уходовое мытьё и сушка по форме.", "masters": ["maksim", "elena"], "durationMin": 150}, {"id": "34493605", "group": "Женский зал", "category": "Окрашивание (Periche Professional, Испания)", "name": "Окрашивание в один тон / тонирование (Длинные волосы)", "price": 10500, "desc": "Окрашивание или тонирование волос ниже плеч на красителе Periche Professional. В стоимость входит мытье, уход и сушка по форме. Полноценная укладка на брашинг/стайлер оплачивается дополнительно (+1 500 ₽).", "masters": ["maksim", "elena"], "durationMin": 150}, {"id": "34493595", "group": "Женский зал", "category": "Окрашивание (Periche Professional, Испания)", "name": "Окрашивание в один тон / тонирование (Короткие волосы)", "price": 7700, "desc": "Равномерное окрашивание или освежение цвета на щадящем испанском красителе Periche Professional. В стоимость входит мытье, уход и сушка по форме. Полноценная укладка на брашинг/стайлер оплачивается дополнительно (+1 500 ₽).", "masters": ["maksim", "elena"], "durationMin": 120}, {"id": "34493600", "group": "Женский зал", "category": "Окрашивание (Periche Professional, Испания)", "name": "Окрашивание в один тон / тонирование (Средняя длина)", "price": 8700, "desc": "Окрашивание или тонирование волос до плеч на красителе Periche Professional. В стоимость входит мытье, уход и сушка по форме. Полноценная укладка на брашинг/стайлер оплачивается дополнительно (+1 500 ₽).", "masters": ["maksim", "elena"], "durationMin": 135}, {"id": "34493690", "group": "Женский зал", "category": "Окрашивание (Periche Professional, Испания)", "name": "Окрашивание Airtouch + тонирование (Длинные волосы)", "price": 26000, "desc": "Сложное рассветление в технике Airtouch для волос ниже плеч. Включает деликатное осветление, тонирование Periche Professional, уход для сохранения качества полотна и сушку по форме.", "masters": ["maksim", "elena"], "durationMin": 360}, {"id": "34493680", "group": "Женский зал", "category": "Окрашивание (Periche Professional, Испания)", "name": "Окрашивание Airtouch + тонирование (Средняя длина, до плеч)", "price": 23000, "desc": "Ювелирная техника выдува феном для максимально плавного, дорогого перехода цвета без резких границ отрастания (носибельность до 6–8 месяцев). Включает тонирование Periche Professional, защитный уход и сушку по форме.", "masters": ["maksim", "elena"], "durationMin": 300}, {"id": "34493665", "group": "Женский зал", "category": "Окрашивание (Periche Professional, Испания)", "name": "Сложное окрашивание (Мелирование, Шатуш, Балаяж + тонирование) Длинные волосы", "price": 17000, "desc": "Создание многогранных бликов и плавных переходов цвета с последующим тонированием на Periche Professional. Точная стоимость зависит от длины и густоты волос. Включает уход и сушку по форме.", "masters": ["maksim", "elena"], "durationMin": 270}, {"id": "34493625", "group": "Женский зал", "category": "Окрашивание (Periche Professional, Испания)", "name": "Сложное окрашивание (Мелирование, Шатуш, Балаяж + тонирование) Короткие волосы", "price": 10500, "desc": "Создание многогранных бликов и плавных переходов цвета с последующим тонированием на Periche Professional. Точная стоимость зависит от длины и густоты волос. Включает уход и сушку по форме.", "masters": ["maksim", "elena"], "durationMin": 210}, {"id": "34493640", "group": "Женский зал", "category": "Окрашивание (Periche Professional, Испания)", "name": "Сложное окрашивание (Мелирование, Шатуш, Балаяж + тонирование) Средняя длина волос", "price": 14000, "desc": "Создание многогранных бликов и плавных переходов цвета с последующим тонированием на Periche Professional. Точная стоимость зависит от длины и густоты волос. Включает уход и сушку по форме.", "masters": ["maksim", "elena"], "durationMin": 240}, {"id": "34930450", "group": "Женский зал", "category": "Окрашивание (Periche Professional, Испания)", "name": "Тотал блонд (длинные волосы)", "price": 30000, "desc": "Полное осветление длинных волос в щадящей технике, создание чистого оттенка блонд, уход и укладка по форме. При высокой густоте волос возможна доплата за дополнительный расход красителя.", "masters": ["maksim", "elena"], "durationMin": 240}, {"id": "34930425", "group": "Женский зал", "category": "Окрашивание (Periche Professional, Испания)", "name": "Тотал блонд (средняя длина)", "price": 23000, "desc": "Полное бережное осветление по всей длине с сохранением качества волос, многогранное тонирование и восстанавливающий уход-защита. При высокой густоте волос возможна доплата за дополнительный расход красителя.", "masters": ["maksim", "elena"], "durationMin": 240}, {"id": "34499895", "group": "Женский зал", "category": "Педикюр", "name": "Педикюр классический / аппаратный", "price": 3500, "desc": "Полная обработка стоп и пальчиков в классической, комбинированной или аппаратной технике, увлажняющий финальный уход.", "masters": ["anna"], "durationMin": 75}, {"id": "34499855", "group": "Женский зал", "category": "Педикюр", "name": "Педикюр комплекс (педикюр + снятие + покрытие гель-лаком)", "price": 5300, "desc": "Бережное снятие старого покрытия, полная обработка стоп и пальчиков, придание формы и стойкое покрытие гель-лаком.", "masters": ["anna"], "durationMin": 120}, {"id": "34499865", "group": "Женский зал", "category": "Педикюр", "name": "Педикюр сложный (мозоли, трещины)", "price": 5000, "desc": "Бережная парамедицинская и эстетическая обработка стоп с повышенным ороговением, глубокими трещинами или стержневыми мозолями, индивидуальный подбор средств для восстановления.", "masters": ["anna"], "durationMin": 120}, {"id": "34499970", "group": "Женский зал", "category": "Педикюр", "name": "Полировка стопы (Smart)", "price": 500, "desc": "Финальное запечатывание кожи стоп по молекулярному маслу диском Smart для длительной гладкости и мягкости пяток.", "masters": ["anna"], "durationMin": 15}, {"id": "34499960", "group": "Женский зал", "category": "Педикюр", "name": "Снятие гель-лака", "price": 800, "desc": "Деликатное снятие покрытия с ногтей на ногах без истончения пластины.", "masters": ["anna"], "durationMin": 20}, {"id": "34499940", "group": "Женский зал", "category": "Педикюр", "name": "Спа-уход для ног", "price": 1500, "desc": "Интенсивное смягчение, глубокое увлажнение и восстановление кожи стоп с расслабляющим эффектом.", "masters": ["anna"], "durationMin": 30}, {"id": "34499915", "group": "Женский зал", "category": "Педикюр", "name": "Экспресс-педикюр (обработка пальчиков)", "price": 2500, "desc": "Аккуратная обработка кутикулы, боковых валиков и придание формы ногтям на ногах без обработки стопы.", "masters": ["anna"], "durationMin": 45}, {"id": "34493480", "group": "Женский зал", "category": "Укладки", "name": "Топ-стилист: Локоны / вечерняя укладка", "price": 6000, "desc": "Создание текстурных локонов, голливудской волны или собранной вечерней прически со стойкой фиксацией для особого случая. Включает мытье и стайлинг.", "masters": ["elena"], "durationMin": 105}, {"id": "34712100", "group": "Женский зал", "category": "Укладки", "name": "Топ-стилист: Укладка волос (длинные, ниже лопаток)", "price": 5000, "desc": "Мытье головы с уходом, создание стойкой формы, объема или мягкой волны на волосах ниже плеч/лопаток.", "masters": ["elena"], "durationMin": 75}, {"id": "34493450", "group": "Женский зал", "category": "Укладки", "name": "Топ-стилист: Укладка волос (длинные)", "price": 4500, "desc": "Мытье головы с уходом, создание стойкой формы, объема или мягкой волны на длинных волосах.", "masters": ["elena"], "durationMin": 75}, {"id": "34493445", "group": "Женский зал", "category": "Укладки", "name": "Топ-стилист: Укладка волос (короткие / средняя длина)", "price": 3500, "desc": "Мытье головы с подбором ухода, сушка по форме, создание прикорневого объема или гладкости (волосы до плеч).", "masters": ["elena"], "durationMin": 60}, {"id": "34712150", "group": "Женский зал", "category": "Укладки", "name": "Топ-стилист: Укладка волос (наращённые)", "price": 5000, "desc": "Мытье головы с уходом, создание стойкой формы, объема или мягкой волны на наращенных волосах.", "masters": ["elena"], "durationMin": 75}, {"id": "34492935", "group": "Женский зал", "category": "Укладки", "name": "Стилист-парикмахер: Укладка волос (длинные)", "price": 3500, "desc": "Мытье головы с уходом по типу волос, сушка и создание объема или локонов.", "masters": ["irina"], "durationMin": 75}, {"id": "34492900", "group": "Женский зал", "category": "Укладки", "name": "Стилист-парикмахер: Укладка волос (средняя длина)", "price": 3200, "desc": "Мытье головы с уходом по типу волос, сушка и создание объема или локонов (волосы до плеч).", "masters": ["irina"], "durationMin": 60}];
+
+    const MASTER_BY_SLUG = Object.fromEntries(MASTERS.map(m => [m.slug, m]));
+
+    // =========================================================================
+    // ХЕЛПЕРЫ
+    // =========================================================================
+    function formatPrice(p) {
+      if (!p || p === 0) return "Бесплатно";
+      return p.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
+    }
+
+    function formatDuration(min) {
+      if (!min) return "";
+      if (min < 60) return `${min} мин`;
+      const h = Math.floor(min / 60);
+      const m = min % 60;
+      return m ? `${h} ч ${m} мин` : `${h} ч`;
+    }
+
+    function photoBox(src, label, monogram, extraClass = "") {
+      return `
+        <div class="photo-box ${extraClass}">
+          <img src="${src}" alt="${label}" loading="lazy" onerror="this.style.display='none';" />
+          <div class="photo-fallback">
+            <div class="photo-fallback-monogram">${monogram}</div>
+            <div class="photo-fallback-label">${label}</div>
+            <div class="photo-fallback-path">${src}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderServiceCard(s, hideMasterSlug = null) {
+      const chips = s.masters
+        .filter(slug => slug !== hideMasterSlug && MASTER_BY_SLUG[slug])
+        .map(slug => {
+          const m = MASTER_BY_SLUG[slug];
+          return `<a href="#/master/${m.slug}" class="master-chip">${m.name}</a>`;
+        }).join("");
+
+      return `
+        <article class="service-card">
+          <div class="service-top">
+            <div class="service-name">${s.name}</div>
+            <div class="service-price-box">
+              <div class="service-price">${formatPrice(s.price)}</div>
+              ${s.durationMin ? `<div class="service-dur">${formatDuration(s.durationMin)}</div>` : ""}
+            </div>
+          </div>
+          ${s.desc ? `<div class="service-desc">${s.desc}</div>` : ""}
+          <div class="service-footer">
+            <div class="master-chips">
+              ${chips || (hideMasterSlug ? `<span class="tag">${s.category}</span>` : "")}
+            </div>
+            <a href="${CONFIG.yclientsUrl}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Записаться</a>
+          </div>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // СТРАНИЦА 1: ГЛАВНАЯ (О САЛОНЕ)
+    // =========================================================================
+    function renderHome() {
+      const directions = [
+        { title: "Стрижки и укладки", sub: "Женские, мужские и детские", group: "Женский зал", cat: "Женские стрижки", icon: "✂️" },
+        { title: "Окрашивание", sub: "Periche Professional, блонд, Airtouch", group: "Женский зал", cat: "Окрашивание (Periche Professional, Испания)", icon: "✨" },
+        { title: "Барбер", sub: "Стрижки, борода, камуфляж седины", group: "Мужской зал", cat: "Барбер", icon: "💈" },
+        { title: "Маникюр и педикюр", sub: "Эстетика, наращивание, параподология", group: "Женский зал", cat: "Маникюр", icon: "💅" },
+        { title: "Косметология", sub: "Спа-депиляция Lycon, брови, ресницы", group: "Женский зал", cat: "Косметология", icon: "🌿" },
+        { title: "Укладки и уход", sub: "Брашинг, стайлер, восстановление", group: "Женский зал", cat: "Укладки", icon: "💫" }
+      ];
+
+      return `
+        <section class="hero">
+          <div class="container">
+            <div class="hero-card">
+              <div>
+                <div class="hero-badge">✦ ${CONFIG.address} · ${CONFIG.hours}</div>
+                <h1>Спокойная эстетика и&nbsp;сильные мастера в&nbsp;Новогорске</h1>
+                <p class="hero-lead">
+                  Салон красоты «Вилла Бьюти» — место без суеты, с мастерами уровня международных академий, премиальной косметикой и удобной свободной парковкой прямо у входа.
+                </p>
+                <div class="hero-btns">
+                  <a href="${CONFIG.yclientsUrl}" target="_blank" rel="noopener" class="btn btn-primary">Онлайн-запись</a>
+                  <a href="#/services" class="btn btn-outline">Прайс и услуги</a>
+                </div>
+                <div class="hero-meta">
+                  <div><strong>6 мастеров</strong> · стаж до 20+ лет</div>
+                  <div><strong>Свободный въезд</strong> · большая парковка</div>
+                </div>
+              </div>
+              <div>
+                ${photoBox("img/salon-hero.jpg", "Интерьер Вилла Бьюти", "VB")}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-tight">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow">Направления</span>
+                <h2 class="section-title">Ключевые услуги салона</h2>
+              </div>
+              <a href="#/services" class="btn btn-outline btn-sm">Все ${SERVICES.length} услуг →</a>
+            </div>
+            <div class="grid-3">
+              ${directions.map(d => `
+                <a href="#/services?group=${encodeURIComponent(d.group)}&cat=${encodeURIComponent(d.cat)}" class="card card-hover dir-tile">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <div class="dir-icon">${d.icon}</div>
+                    <span class="dir-link">Прайс →</span>
+                  </div>
+                  <div>
+                    <div class="dir-title">${d.title}</div>
+                    <div class="dir-meta" style="margin-top:4px;">${d.sub}</div>
+                  </div>
+                </a>
+              `).join("")}
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow">Команда</span>
+                <h2 class="section-title">Наши мастера</h2>
+                <p class="section-desc">Нажмите на карточку мастера, чтобы посмотреть подробный опыт, портфолио и его личный прайс.</p>
+              </div>
+              <a href="#/masters" class="btn btn-outline btn-sm">Вся команда →</a>
+            </div>
+            <div class="grid-3">
+              ${MASTERS.map(m => `
+                <a href="#/master/${m.slug}" class="card card-hover master-card">
+                  ${photoBox(m.photo, m.name, m.name[0], "portrait")}
+                  <div class="master-card-head">
+                    <div>
+                      <h3 class="master-name">${m.name}</h3>
+                      <div class="master-role">${m.role}</div>
+                    </div>
+                    <span class="exp-badge">${m.exp}</span>
+                  </div>
+                  <p style="font-size:13.5px; color:var(--muted);">${m.short}</p>
+                </a>
+              `).join("")}
+            </div>
+          </div>
+        </section>
+
+        <section class="section-tight">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow">Отзывы гостей</span>
+                <h2 class="section-title">Что о нас говорят</h2>
+              </div>
+              <a href="${CONFIG.yandexMapsUrl}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Смотреть на Яндекс Картах →</a>
+            </div>
+            <div class="grid-2">
+              ${REVIEWS.map(r => `
+                <div class="card review-card">
+                  <div>
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text" style="margin-top:10px;">«${r.text}»</p>
+                  </div>
+                  <div class="review-author">
+                    <strong>${r.author}</strong>
+                    <span>Мастер: ${r.master} · ${r.source}</span>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // СТРАНИЦА 2: УСЛУГИ (ПОЛНЫЙ ПРАЙС ПЛАШЕЧКАМИ)
+    // =========================================================================
+    let svcState = { group: "Все", category: "Все", query: "" };
+
+    function renderServices(params) {
+      if (params.get("group")) svcState.group = params.get("group");
+      if (params.get("cat")) svcState.category = params.get("cat");
+
+      const groups = ["Все", "Женский зал", "Мужской зал", "Детский зал"];
+
+      return `
+        <section class="section-tight">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow">Прайс-лист</span>
+                <h1 class="section-title">Услуги и цены</h1>
+                <p class="section-desc">Выбирайте зал, категорию или ищите по названию. Под каждой услугой указаны мастера — кликните по имени, чтобы перейти на страницу специалиста.</p>
+              </div>
+              <a href="${CONFIG.yclientsUrl}" target="_blank" rel="noopener" class="btn btn-primary">Записаться в YCLIENTS</a>
+            </div>
+
+            <div class="filter-bar">
+              <div class="tabs-row" id="groupTabs">
+                ${groups.map(g => {
+                  const cnt = g === "Все" ? SERVICES.length : SERVICES.filter(s => s.group === g).length;
+                  return `<button class="tab-pill ${svcState.group === g ? "active" : ""}" data-group="${g}">${g} (${cnt})</button>`;
+                }).join("")}
+              </div>
+
+              <div class="tabs-row" id="catTabs"></div>
+
+              <div class="search-wrap">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="svcSearch" class="search-input" placeholder="Поиск услуги или мастера (например: блонд, барбер, Lycon)..." value="${svcState.query}" />
+              </div>
+            </div>
+
+            <div id="servicesList"></div>
+          </div>
+        </section>
+      `;
+    }
+
+    function updateServicesView() {
+      const catTabsEl = document.getElementById("catTabs");
+      const listEl = document.getElementById("servicesList");
+      if (!catTabsEl || !listEl) return;
+
+      const byGroup = svcState.group === "Все" ? SERVICES : SERVICES.filter(s => s.group === svcState.group);
+      const cats = ["Все", ...Array.from(new Set(byGroup.map(s => s.category)))];
+      if (!cats.includes(svcState.category)) svcState.category = "Все";
+
+      catTabsEl.innerHTML = cats.map(c =>
+        `<button class="cat-pill ${svcState.category === c ? "active" : ""}" data-cat="${c}">${c}</button>`
+      ).join("");
+
+      catTabsEl.querySelectorAll(".cat-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          svcState.category = btn.dataset.cat;
+          updateServicesView();
+        });
+      });
+
+      const q = svcState.query.trim().toLowerCase();
+      const filtered = byGroup.filter(s => {
+        if (svcState.category !== "Все" && s.category !== svcState.category) return false;
+        if (!q) return true;
+        const masterNames = s.masters.map(slug => MASTER_BY_SLUG[slug]?.name.toLowerCase() || "").join(" ");
+        return (
+          s.name.toLowerCase().includes(q) ||
+          s.desc.toLowerCase().includes(q) ||
+          s.category.toLowerCase().includes(q) ||
+          masterNames.includes(q)
+        );
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="empty-state">По запросу «${svcState.query}» ничего не найдено. Попробуйте сбросить фильтры.</div>`;
+        return;
+      }
+
+      // Group filtered services by category
+      const grouped = {};
+      for (const s of filtered) {
+        const key = svcState.group === "Все" ? `${s.group} — ${s.category}` : s.category;
+        if (!grouped[key]) grouped[key] = [];
+        grouped[key].push(s);
+      }
+
+      listEl.innerHTML = Object.entries(grouped).map(([catTitle, items]) => `
+        <div>
+          <h2 class="cat-group-title">
+            <span>${catTitle}</span>
+            <span class="cat-group-count">${items.length}</span>
+          </h2>
+          <div class="grid-2">
+            ${items.map(s => renderServiceCard(s)).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function bindServicesEvents() {
+      document.querySelectorAll("#groupTabs .tab-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          svcState.group = btn.dataset.group;
+          svcState.category = "Все";
+          document.querySelectorAll("#groupTabs .tab-pill").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          updateServicesView();
+        });
+      });
+      const searchEl = document.getElementById("svcSearch");
+      if (searchEl) {
+        searchEl.addEventListener("input", e => {
+          svcState.query = e.target.value;
+          updateServicesView();
+        });
+      }
+      updateServicesView();
+    }
+
+    // =========================================================================
+    // СТРАНИЦА 3: МАСТЕРА
+    // =========================================================================
+    function renderMasters() {
+      return `
+        <section class="section-tight">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow">Команда Вилла Бьюти</span>
+                <h1 class="section-title">Наши мастера</h1>
+                <p class="section-desc">Шесть профильных специалистов — от барберинга и подологии до сложной колористики и спа-депиляции Lycon.</p>
+              </div>
+            </div>
+            <div class="grid-3">
+              ${MASTERS.map(m => {
+                const svcCount = SERVICES.filter(s => s.masters.includes(m.slug)).length;
+                return `
+                  <article class="card card-hover master-card">
+                    <a href="#/master/${m.slug}">
+                      ${photoBox(m.photo, m.name, m.name[0], "portrait")}
+                    </a>
+                    <div class="master-card-head">
+                      <div>
+                        <a href="#/master/${m.slug}"><h2 class="master-name">${m.name}</h2></a>
+                        <div class="master-role">${m.role}</div>
+                      </div>
+                      <span class="exp-badge">${m.exp}</span>
+                    </div>
+                    <p style="font-size:13.5px; color:var(--muted);">${m.short}</p>
+                    <div class="tag-row">
+                      ${m.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+                    </div>
+                    <div style="display:flex; gap:10px; margin-top:auto; padding-top:8px;">
+                      <a href="#/master/${m.slug}" class="btn btn-outline btn-sm" style="flex:1;">Услуги (${svcCount})</a>
+                      <a href="${CONFIG.yclientsUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="flex:1;">Записаться</a>
+                    </div>
+                  </article>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // СТРАНИЦА 4: СТРАНИЦА МАСТЕРА
+    // =========================================================================
+    function renderMasterDetail(slug) {
+      const m = MASTER_BY_SLUG[slug];
+      if (!m) {
+        return `<section class="section"><div class="container"><div class="empty-state">Мастер не найден. <a href="#/masters" style="text-decoration:underline;">Вернуться к списку</a></div></div></section>`;
+      }
+
+      const masterServices = SERVICES.filter(s => s.masters.includes(m.slug));
+      const grouped = {};
+      for (const s of masterServices) {
+        if (!grouped[s.category]) grouped[s.category] = [];
+        grouped[s.category].push(s);
+      }
+
+      const bioHtml = m.bio.split("\n").filter(Boolean).map(p => `<p>${p}</p>`).join("");
+
+      return `
+        <section class="section-tight">
+          <div class="container">
+            <a href="#/masters" class="back-link">← Все мастера</a>
+
+            <div class="card" style="padding: 28px;">
+              <div class="master-hero">
+                <div>
+                  ${photoBox(m.photo, m.name, m.name[0], "portrait")}
+                </div>
+                <div>
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:8px;">
+                    <span class="exp-badge">${m.exp}</span>
+                    <span style="font-size:13px; font-weight:600; color:var(--olive);">${m.role}</span>
+                  </div>
+                  <h1 style="font-size:clamp(34px, 4.5vw, 48px); line-height:1.05; margin-bottom:16px;">${m.name}</h1>
+                  <div class="tag-row" style="margin-bottom:18px;">
+                    ${m.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+                  </div>
+                  <div class="bio-text">${bioHtml}</div>
+                  <div style="margin-top:22px; display:flex; flex-wrap:wrap; gap:12px;">
+                    <a href="${CONFIG.yclientsUrl}" target="_blank" rel="noopener" class="btn btn-primary">Записаться к мастеру</a>
+                    <a href="#/services" class="btn btn-outline">Весь прайс салона</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 38px;">
+              <span class="eyebrow">Портфолио</span>
+              <h2 class="section-title" style="margin-bottom:18px;">Работы мастера</h2>
+              <div class="grid-3">
+                ${m.works.map((w, idx) => photoBox(w, `Работа ${idx + 1} — ${m.name}`, `${idx + 1}`, "square")).join("")}
+              </div>
+            </div>
+
+            <div style="margin-top: 44px;">
+              <div class="section-head" style="margin-bottom:10px;">
+                <div>
+                  <span class="eyebrow">Персональный прайс</span>
+                  <h2 class="section-title">Услуги мастера (${masterServices.length})</h2>
+                </div>
+                <a href="${CONFIG.yclientsUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Онлайн-запись</a>
+              </div>
+              ${Object.entries(grouped).map(([cat, items]) => `
+                <div>
+                  <h3 class="cat-group-title">
+                    <span>${cat}</span>
+                    <span class="cat-group-count">${items.length}</span>
+                  </h3>
+                  <div class="grid-2">
+                    ${items.map(s => renderServiceCard(s, m.slug)).join("")}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // СТРАНИЦА 5: КОНТАКТЫ
+    // =========================================================================
+    function renderContacts() {
+      return `
+        <section class="section-tight">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow">Как нас найти</span>
+                <h1 class="section-title">Контакты и проезд</h1>
+              </div>
+              <a href="${CONFIG.yclientsUrl}" target="_blank" rel="noopener" class="btn btn-primary">Записаться онлайн</a>
+            </div>
+
+            <div class="grid-2" style="align-items: start;">
+              <div class="card">
+                <div class="contact-list">
+                  <div class="contact-item">
+                    <span class="contact-label">Адрес</span>
+                    <div class="contact-val">${CONFIG.address}</div>
+                    <div style="font-size:13.5px; color:var(--muted);">Новогорск, Химки, Московская область</div>
+                  </div>
+
+                  <div class="contact-item">
+                    <span class="contact-label">Режим работы</span>
+                    <div class="contact-val">${CONFIG.hours}</div>
+                  </div>
+
+                  <div class="contact-item">
+                    <span class="contact-label">Телефон</span>
+                    <a href="${CONFIG.phoneHref}" class="contact-val" style="color:var(--olive);">${CONFIG.phoneDisplay}</a>
+                  </div>
+
+                  <div class="contact-item">
+                    <span class="contact-label">Мессенджеры</span>
+                    <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:6px;">
+                      <a href="${CONFIG.whatsappUrl}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">WhatsApp</a>
+                      <a href="${CONFIG.telegramUrl}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Telegram</a>
+                      <a href="${CONFIG.maxUrl}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">MAX</a>
+                    </div>
+                  </div>
+
+                  <div class="parking-box">
+                    <strong>🚗 Въезд и парковка</strong>
+                    <p>${CONFIG.parkingNote}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:14px;">
+                <div class="map-frame">
+                  <iframe src="${CONFIG.yandexMapsEmbed}" allowfullscreen="true" title="Карта проезда Вилла Бьюти Новогорск"></iframe>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                  <a href="${CONFIG.yandexMapsUrl}" target="_blank" rel="noopener" class="btn btn-primary" style="flex:1;">Открыть в Яндекс Картах</a>
+                  <a href="${CONFIG.yclientsUrl}" target="_blank" rel="noopener" class="btn btn-outline" style="flex:1;">Запись YCLIENTS</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // РОУТЕР
+    // =========================================================================
+    function router() {
+      const app = document.getElementById("app");
+      const rawHash = window.location.hash.slice(1) || "/";
+      const [path, queryStr] = rawHash.split("?");
+      const params = new URLSearchParams(queryStr || "");
+
+      // Highlight active nav
+      document.querySelectorAll(".nav-link").forEach(link => {
+        const r = link.dataset.route;
+        const isActive = (r === "/" && path === "/") || (r !== "/" && path.startsWith(r));
+        link.classList.toggle("active", isActive);
+      });
+
+      // Close mobile menu
+      document.getElementById("mobileMenu").classList.remove("open");
+
+      if (path === "/" || path === "") {
+        app.innerHTML = renderHome();
+      } else if (path === "/services") {
+        app.innerHTML = renderServices(params);
+        bindServicesEvents();
+      } else if (path === "/masters") {
+        app.innerHTML = renderMasters();
+      } else if (path.startsWith("/master/")) {
+        const slug = path.replace("/master/", "").replace(/\/$/, "");
+        app.innerHTML = renderMasterDetail(slug);
+      } else if (path === "/contacts") {
+        app.innerHTML = renderContacts();
+      } else {
+        app.innerHTML = renderHome();
+      }
+
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    document.getElementById("burgerBtn").addEventListener("click", () => {
+      document.getElementById("mobileMenu").classList.toggle("open");
+    });
+
+    window.addEventListener("hashchange", router);
+    window.addEventListener("DOMContentLoaded", router);
+  </script>
+</body>
+</html>
